@@ -1,0 +1,31 @@
+# Changelog
+
+All notable changes to this project are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project uses
+[Semantic Versioning](https://semver.org/).
+
+## [1.0.0] - 2026-12-27
+
+First public release.
+
+### Added
+
+- Background-safe continuous dictation in the DSH composer with live waveform
+  and elapsed time. Recording survives blur, minimize, paste and shared
+  microphone use such as a QQ voice call.
+- Click controls and a persistent microphone on tidy previews, with
+  `Ctrl+D` toggle and hold-to-talk (`Alt` by default, Right Ctrl / Space / Off
+  selectable in Voice settings).
+- Optional tidy with the current conversation model: recent user/assistant
+  text is used as context to fix ASR errors, remove filler words, stutters,
+  repetitions and retracted self-corrections while preserving real negations.
+- Word-level diff preview in red strikethrough and green highlight,
+  explicit Replace / Keep, normal editor undo, and a microphone that remains
+  available to continue dictating. Continued speech is merged with the
+  earlier raw transcript for the next combined tidy pass.
+- `Enter` confirms / `Esc` keeps on tidy previews, with IME composition kept
+  above shortcuts. Empty/silent dictation quietly returns to idle.
+- Auto tidy setting in Voice settings (off by default, remembers locally).
+  It only previews a suggestion; it never replaces text automatically.
+- Microphone picker and speech-recognition settings card on the plugin page.
+  Voice settings cover recognizer, language, microphone and hold-to-talk key.

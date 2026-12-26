@@ -5,4 +5,4 @@
   disabled: true
 - insert:
     - id: continuous-voice-input
-      name: '@local/dsh-continuous-voice-input'
+      name: 'dsh-continuous-voice-input'

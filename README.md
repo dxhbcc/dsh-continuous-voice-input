@@ -2,6 +2,16 @@
 
 A DSH Web/Desktop plugin that replaces the official voice-input microphone in the composer with a take that survives switching programs.
 
+## Install
+
+Search for `dsh-continuous-voice-input` in DSH's plugin marketplace/plugin manager, or use the DSH plugin command:
+
+```sh
+dsh plugin --profile <profile> add dsh-continuous-voice-input
+```
+
+This plugin reuses the official **Voice input** (`@deepseek-ai/dsh-experimental-voice-input-bundle`) recognition services, speech Remote and settings entry, so keep that official bundle enabled. Tested on **Windows / DSH Desktop 0.3.0-rc.4**.
+
 ## Use
 
 After installing and enabling this plugin, the outline microphone beside the model selector is this plugin's button.
@@ -85,3 +95,17 @@ Audio stays in the browser tab until the take stops, then is sent once to the Ho
 ## Development
 
 `src/voice-ui.js` is the plugin UI and capture logic. `src/speech-remote.generated.js` is the speech Remote contribution extracted from the installed DSH `@deepseek-ai/dsh-experimental-client-ui-voice-input` v0.3.0-rc.4 bundle (MIT; see `LICENSE` and `NOTICE.md`). Run `node scripts/build.mjs` to assemble `client.js`, the module loaded by DSH's browser `__ModuleLoader__`.
+
+Development and tests:
+
+```sh
+npm ci
+npm test       # checks client.js is generated from src/, then runs Host and React/jsdom tests
+npm run build  # rebuild client.js after editing src/
+```
+
+## Credits
+
+- Requirements, experience design and ongoing feedback: kan
+- Implementation, debugging and release preparation: DeepSeek
+- Generated speech Remote contribution and speech recognition infrastructure: DeepSeek Harness (see [NOTICE.md](NOTICE.md))

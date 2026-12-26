@@ -13,7 +13,7 @@ const body = fs.readFileSync(path.join(root, 'src', 'voice-ui.js'), 'utf8');
 const source = [
   '/* Built by scripts/build.mjs from src/voice-ui.js and src/speech-remote.generated.js. Do not edit by hand. */',
   'window.__ModuleLoader__.load({',
-  "  id: '@local/dsh-continuous-voice-input',",
+  "  id: 'dsh-continuous-voice-input',",
   '  factory(require) {',
   "    'use strict';",
   "    const zod = require('zod');",
@@ -26,5 +26,15 @@ const source = [
   '',
 ].join('\n');
 
-fs.writeFileSync(path.join(root, 'client.js'), source, 'utf8');
-process.stdout.write('client.js ' + Buffer.byteLength(source) + ' bytes\n');
+const output = path.join(root, 'client.js');
+if (process.argv.includes('--check')) {
+  const current = fs.existsSync(output) ? fs.readFileSync(output, 'utf8') : '';
+  if (current !== source) {
+    process.stderr.write('client.js is out of date. Run `npm run build` and commit the result.\n');
+    process.exit(1);
+  }
+  process.stdout.write('client.js is up to date (' + Buffer.byteLength(source) + ' bytes)\n');
+} else {
+  fs.writeFileSync(output, source, 'utf8');
+  process.stdout.write('client.js ' + Buffer.byteLength(source) + ' bytes\n');
+}

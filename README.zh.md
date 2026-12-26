@@ -2,6 +2,16 @@
 
 一个 DSH 网页/桌面端插件：替换输入框旁官方的语音输入麦克风，让一次听写在切换程序时也不会中断。
 
+## 安装
+
+在 DSH 的插件市场/插件管理器搜索安装 `dsh-continuous-voice-input`，或使用 DSH 插件命令：
+
+```sh
+dsh plugin --profile <profile> add dsh-continuous-voice-input
+```
+
+本插件复用了官方**语音输入**（`@deepseek-ai/dsh-experimental-voice-input-bundle`）的识别服务、语音 Remote 和设置入口，因此请保持该官方 Bundle 启用。目前已在 **Windows / DSH Desktop 0.3.0-rc.4** 上实测。
+
 ## 使用方法
 
 安装并启用后，模型选择器旁边的线框麦克风就是本插件的按钮。
@@ -85,3 +95,17 @@
 ## 开发
 
 `src/voice-ui.js` 是插件界面和录音逻辑；`src/speech-remote.generated.js` 是从已安装 DSH 的 `@deepseek-ai/dsh-experimental-client-ui-voice-input` v0.3.0-rc.4 提取的语音 Remote 贡献（MIT，见 `LICENSE` 与 `NOTICE.md`）。运行 `node scripts/build.mjs` 生成由浏览器 `__ModuleLoader__` 加载的 `client.js`。
+
+开发与测试：
+
+```sh
+npm ci
+npm test       # 先检查 client.js 是否由源码生成，再跑 Host 与 React/jsdom 界面测试
+npm run build  # 修改 src/ 后重新生成 client.js
+```
+
+## 致谢
+
+- 需求、体验设计、长期使用反馈：kan
+- 实现、排查与发布整理协助：DeepSeek
+- 生成语音 Remote 贡献和语音识别基础设施：DeepSeek Harness（见 [NOTICE.md](NOTICE.md)）

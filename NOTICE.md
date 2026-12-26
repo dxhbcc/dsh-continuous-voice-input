@@ -1,3 +1,7 @@
+# Third-party notices
+
+## Speech Remote contribution
+
 This package includes a generated speech Remote contribution in
 `src/speech-remote.generated.js` (and its assembled copy in `client.js`),
 extracted from:
@@ -8,4 +12,5 @@ extracted from:
   package directory: packages/experimental/client-ui-voice-input
 
 That contribution is Copyright (c) 2026 DeepSeek and is redistributed under
-the MIT License in the `LICENSE` file of this package.
+the MIT License, reproduced in
+`LICENSES/dsh-experimental-client-ui-voice-input-LICENSE.txt`.

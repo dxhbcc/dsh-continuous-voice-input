@@ -1,9 +1,39 @@
 {
-  "name": "@local/dsh-continuous-voice-input",
+  "name": "dsh-continuous-voice-input",
   "version": "1.0.0",
-  "private": true,
-  "description": "Background-safe continuous voice dictation for the DSH composer",
+  "description": "Background-safe continuous voice dictation for DeepSeek Harness: reliable hotkeys, AI tidy with diff preview, auto tidy.",
   "type": "module",
+  "license": "MIT",
+  "author": "kan",
+  "contributors": [
+    {
+      "name": "DeepSeek",
+      "url": "https://www.deepseek.com"
+    }
+  ],
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "voice",
+    "dictation",
+    "speech-to-text",
+    "continuous-voice-input",
+    "cordis-plugin"
+  ],
+  "engines": {
+    "node": ">=24.0.0",
+    "dsh": ">=0.3.0-rc.4 <0.4.0"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-experimental-voice-input-bundle": ">=0.3.0-rc.4 <0.4.0"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check:build": "node scripts/build.mjs --check",
+    "test": "node scripts/build.mjs --check && node --test",
+    "prepack": "node scripts/build.mjs"
+  },
   "exports": {
     ".": "./index.js",
     "./client": "./client.js",
@@ -18,11 +48,19 @@
     "locale/*.json",
     "README.md",
     "README.zh.md",
+    "CHANGELOG.md",
     "LICENSE",
+    "LICENSES",
     "NOTICE.md",
     "src",
     "scripts"
   ],
+  "devDependencies": {
+    "jsdom": "^26.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "zod": "^4.6.6"
+  },
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"

@@ -16,7 +16,7 @@ const NS = 'dsh-continuous-voice-input';
 // The settings card lives on this bundle's own Plugins detail page. The
 // recognition services it drives still come from the official Voice input
 // bundle's active Host rows.
-const OWN_BUNDLE = '@local/dsh-continuous-voice-input';
+const OWN_BUNDLE = 'dsh-continuous-voice-input';
 // Browser-local microphone preference. Empty means the system default device.
 const MIC_KEY = 'dsh.continuousVoiceInput.microphone';
 let memoryMicrophone = '';
