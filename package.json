@@ -33,9 +33,6 @@
     "node": ">=24.0.0",
     "dsh": ">=0.3.0-rc.4 <0.4.0"
   },
-  "peerDependencies": {
-    "@deepseek-ai/dsh-experimental-voice-input-bundle": ">=0.3.0-rc.4 <0.4.0"
-  },
   "scripts": {
     "build": "node scripts/build.mjs",
     "check:build": "node scripts/build.mjs --check",

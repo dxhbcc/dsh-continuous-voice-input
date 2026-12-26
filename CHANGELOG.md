@@ -31,3 +31,8 @@ First public release.
   Voice settings cover recognizer, language, microphone and hold-to-talk key.
 - Chinese README is the default entry point; English is available as
   `README.en.md`.
+- The bundle is self-contained on a fresh profile: the patch includes the host
+  speech service, DeepSeek/SenseVoice recognizer rows and speech Remote, so
+  the optional official Voice input bundle no longer has to be enabled
+  manually. When it is already enabled, its original rows are disabled and
+  replaced by one copy under this plugin's ids.

@@ -13,7 +13,6 @@ test('manifest is a publishable public package with the supported DSH range', ()
   assert.equal(pkg.version, '1.0.0')
   assert.equal(pkg.license, 'MIT')
   assert.match(pkg.engines.dsh, /0\.3\.0-rc\.4/)
-  assert.ok(pkg.peerDependencies['@deepseek-ai/dsh-experimental-voice-input-bundle'])
   assert.ok(pkg.files.includes('client.js'))
   assert.ok(pkg.files.includes('LICENSE'))
   assert.ok(pkg.files.includes('LICENSES'))
@@ -44,6 +43,26 @@ test('all declared package entry files exist and client module id matches the pa
   assert.match(fs.readFileSync(path.join(root, 'cordis.patch.yml'), 'utf8'), /name: 'dsh-continuous-voice-input'/)
 })
 
+test('bundle patch is self-contained for speech services and replaces the official optional bundle rows', () => {
+  const patch = fs.readFileSync(path.join(root, 'cordis.patch.yml'), 'utf8')
+  for (const name of [
+    '@deepseek-ai/dsh-experimental-speech-to-text',
+    '@deepseek-ai/dsh-experimental-speech-to-text-sensevoice',
+    '@deepseek-ai/dsh-speech-to-text-deepseek',
+    '@deepseek-ai/dsh-experimental-api-speech-to-text',
+  ]) assert.ok(patch.includes(`name: '${name}'`), name)
+  for (const id of ['speech-to-text', 'speech-to-text-sensevoice', 'speech-to-text-deepseek', 'api-speech-to-text', 'ui-voice-input']) {
+    assert.match(patch, new RegExp(`- id: ${id}\\n  disabled: true`))
+  }
+  for (const id of ['cvi-speech-to-text', 'cvi-speech-to-text-sensevoice', 'cvi-speech-to-text-deepseek', 'cvi-api-speech-to-text']) {
+    assert.match(patch, new RegExp(`- id: ${id}\\n`))
+  }
+  assert.match(patch, /defaultProvider: auto/)
+  assert.match(patch, /autoOrder: \[deepseek-asr, sensevoice-local\]/)
+  assert.match(patch, /dataRoot: !!js dshHomePath\('speech-to-text', 'sensevoice'\)/)
+  assert.equal(pkg.peerDependencies, undefined, 'host speech packages are supplied by DSH, not installed as peers')
+})
+
 test('locales are valid JSON and the metadata files carry aligned feature copy', () => {
   const dir = path.join(root, 'locale')
   const names = fs.readdirSync(dir).filter((name) => name.endsWith('.json'))
@@ -57,4 +76,6 @@ test('locales are valid JSON and the metadata files carry aligned feature copy',
   assert.match(en, /Enter accepts the suggestion/)
   assert.match(fs.readFileSync(path.join(root, 'NOTICE.md'), 'utf8'), /dsh-experimental-client-ui-voice-input/)
   assert.match(fs.readFileSync(path.join(root, 'LICENSE'), 'utf8'), /Copyright \(c\) 2026 kan and contributors/)
+  assert.doesNotMatch(fs.readFileSync(path.join(root, 'README.md'), 'utf8'), /@local\//)
+  assert.doesNotMatch(fs.readFileSync(path.join(root, 'README.en.md'), 'utf8'), /@local\//)
 })

@@ -12,7 +12,7 @@
 dsh plugin --profile <profile> add dsh-continuous-voice-input
 ```
 
-本插件复用了官方**语音输入**（`@deepseek-ai/dsh-experimental-voice-input-bundle`）的识别服务、语音 Remote 和设置入口，因此请保持该官方 Bundle 启用。目前已在 **Windows / DSH Desktop 0.3.0-rc.4** 上实测。
+本插件的 Bundle patch 已一并带上随 DSH 安装的语音识别服务、云端/本地识别器、语音 Remote 和设置入口，**不再需要额外启用官方的可选「语音输入」Bundle**。如果之前已启用它，本插件的 patch 会关掉它的旧行并由本插件接管，避免重复。目前已在 **Windows / DSH Desktop 0.3.0-rc.4** 上实测。
 
 ## 使用方法
 
@@ -64,9 +64,9 @@ dsh plugin --profile <profile> add dsh-continuous-voice-input
 
 ## 识别后端与语音设置
 
-本插件复用随 DSH 提供的**语音输入**（`@deepseek-ai/dsh-experimental-voice-input-bundle`）的识别服务：DeepSeek 云端识别，以及可选的本地 SenseVoice 模型。**请保持官方语音输入 Bundle 启用**：它的 Host 服务行（语音服务、云端/本地识别器、语音 Remote）提供实际识别能力。
+本插件使用随 DSH 提供的语音识别包：DeepSeek 云端识别，以及可选的本地 SenseVoice 模型。它的 `cordis.patch.yml` 自带这些 Host 服务行（语音服务、云端/本地识别器、语音 Remote），所以**新 profile 只安装本插件就具备识别能力，不用手动启用官方可选的「语音输入」Bundle**。如果官方语音输入 Bundle 同时也被选中，本补丁会把它原来的五行关掉（`ui-voice-input` 以及四个语音服务行），再用本插件专属的行 id 插入同样四行，避免重复服务。
 
-输入框的语音按钮只能有一个，因此本插件的补丁禁用了官方原来的麦克风插件行（`ui-voice-input`）。官方那一行同时带来了它的模型准备和设置界面，所以本插件在自己的「插件详情」页提供了一张**语音识别设置**卡片：
+输入框的语音按钮只能有一个，因此本插件的补丁禁用了官方原来的麦克风插件行（`ui-voice-input`），并在自己的「插件详情」页提供了一张**语音识别设置**卡片（模型准备和设置也在其中）：
 
 - 选择识别器（自动选择、DeepSeek 云端或本机 SenseVoice）和语言；
 - 选择麦克风（系统默认或某个具体输入设备）；
@@ -76,7 +76,7 @@ dsh plugin --profile <profile> add dsh-continuous-voice-input
 - 识别器需要 DeepSeek 登录时提供「登录 DeepSeek」；
 - 定时刷新服务就绪状态，准备完成后即可回来点麦克风。
 
-当识别服务尚未就绪（例如没登录、没有 API Key、且本地模型没下载）时，本插件不会开始录音，而是在输入框旁说明原因；点**语音设置**会直接打开本插件的详情页，也就是上面这张卡片。识别偏好由官方语音服务保存。云端识别会把录音发送到 DeepSeek，并按音频时长计入该账号或 API Key；本地识别只在本机处理。
+当识别服务尚未就绪（例如没登录、没有 API Key、且本地模型没下载）时，本插件不会开始录音，而是在输入框旁说明原因；点**语音设置**会直接打开本插件的详情页，也就是上面这张卡片。识别偏好由语音服务保存。云端识别会把录音发送到 DeepSeek，并按音频时长计入该账号或 API Key；本地识别只在本机处理。
 
 ## 这一版的边界
 

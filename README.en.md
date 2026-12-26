@@ -12,7 +12,7 @@ Search for `dsh-continuous-voice-input` in DSH's plugin marketplace/plugin manag
 dsh plugin --profile <profile> add dsh-continuous-voice-input
 ```
 
-This plugin reuses the official **Voice input** (`@deepseek-ai/dsh-experimental-voice-input-bundle`) recognition services, speech Remote and settings entry, so keep that official bundle enabled. Tested on **Windows / DSH Desktop 0.3.0-rc.4**.
+This bundle's patch ships the host speech service, cloud/local recognizers, speech Remote and settings entry used from the DSH installation, so you do **not** need to enable the optional official Voice input bundle separately. If it was already enabled, our patch turns its original rows off and mounts one copy under this plugin's own ids, avoiding duplicates. Tested on **Windows / DSH Desktop 0.3.0-rc.4**.
 
 ## Use
 
@@ -64,9 +64,9 @@ Tidying is one **extra ordinary text call to the current chat model** and consum
 
 ## Recognition backend and Voice settings
 
-The plugin reuses the recognition services of the shipped **Voice input** bundle (`@deepseek-ai/dsh-experimental-voice-input-bundle`): its cloud DeepSeek recognizer and its optional local SenseVoice model. **Keep the official Voice input bundle enabled** — its Host rows (speech service, recognizers, speech Remote) provide the actual recognition.
+The plugin uses the speech packages shipped with DSH: the cloud DeepSeek recognizer and the optional local SenseVoice model. Its `cordis.patch.yml` includes the host rows (speech service, cloud/local recognizers, speech Remote) itself, so **a fresh profile only needs this plugin — no manual enabling of the official optional Voice input bundle**. If that official bundle is also selected, this patch disables its original five rows (`ui-voice-input` and the four speech service rows) and mounts the same four services under this plugin's own row ids, avoiding duplicate services.
 
-The composer's voice seat accepts only one button, so this plugin's patch disables that bundle's original microphone row (`ui-voice-input`). That row also supplied the original Voice input details UI. This plugin therefore provides its own **Speech recognition** card on its own Plugins detail page (`@local/dsh-continuous-voice-input`):
+The composer's voice seat accepts only one button, so this plugin's patch disables the official microphone row (`ui-voice-input`) and provides its own **Speech recognition** card on its own Plugins detail page (`dsh-continuous-voice-input`), including model preparation and settings:
 
 - Choose the recognizer (Automatic, DeepSeek cloud, or local SenseVoice) and the language.
 - Choose the microphone (system default or a specific input device).
