@@ -11,6 +11,14 @@
       "url": "https://www.deepseek.com"
     }
   ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kanxingyv/dsh-continuous-voice-input.git"
+  },
+  "homepage": "https://github.com/kanxingyv/dsh-continuous-voice-input#readme",
+  "bugs": {
+    "url": "https://github.com/kanxingyv/dsh-continuous-voice-input/issues"
+  },
   "keywords": [
     "dsh",
     "dsh-plugin",
