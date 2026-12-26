@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Fortlaufendes Diktieren",
+    "description": "Klicke auf das Mikrofon neben dem Eingabefeld, um mit dem Diktieren zu beginnen, und dann auf die Schaltfläche „Finish“, um die Aufnahme zu beenden und den Text an der Schreibmarke im aktuellen Entwurf einzufügen. Beim Wechsel in ein anderes Programm wird die Aufnahme nicht unterbrochen: Du kannst zurückkehren, einen Screenshot einfügen oder weitertippen; das nächste Diktat wird nach dem vorherigen Sprachtext angefügt. Die Länge einer Aufnahme wird vom Spracherkennungsdienst begrenzt (standardmäßig 120 Sekunden); Nachrichten werden nie automatisch gesendet. Das Plugin nutzt die Erkennungsdienste des offiziellen Plugins „Spracheingabe“ – dessen Hintergrunddienste aktiviert lassen. Cloud-Erkennung sendet Audio an DeepSeek, lokale Erkennung verarbeitet es auf diesem Rechner."
+  }
+}

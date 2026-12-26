@@ -1,0 +1,8 @@
+# Continuous voice dictation: replace the official microphone button with
+# the background-safe one. The official bundle's Host rows (speech services,
+# providers and the speech Remote) stay enabled: this bundle reuses them.
+- id: ui-voice-input
+  disabled: true
+- insert:
+    - id: continuous-voice-input
+      name: '@local/dsh-continuous-voice-input'

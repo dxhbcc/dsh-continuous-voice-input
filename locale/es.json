@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Dictado de voz continuo",
+    "description": "Haz clic en el micrófono junto al cuadro de texto para empezar a dictar y pulsa el botón «Finish» para terminar y convertir la grabación en texto en la posición del cursor del borrador actual. Cambiar a otro programa no detiene la grabación: puedes volver y pegar una captura o seguir escribiendo; el siguiente dictado se añade tras el texto de voz anterior. Cada grabación tiene un límite del servicio (120 segundos por defecto) y nunca envía el mensaje automáticamente. Reutiliza los servicios de reconocimiento del complemento oficial «Entrada de voz»; mantén activos sus servicios de fondo. El reconocimiento en la nube envía el audio a DeepSeek; el local lo procesa en este equipo."
+  }
+}

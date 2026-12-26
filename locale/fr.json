@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Dictée vocale continue",
+    "description": "Cliquez sur le microphone à côté du champ de saisie pour commencer la dictée, puis sur le bouton « Finish » pour terminer et convertir l’enregistrement en texte à la position du curseur dans le brouillon actuel. Passer à un autre programme n’interrompt pas l’enregistrement : vous pouvez revenir coller une capture d’écran ou continuer à taper ; la dictée suivante s’ajoute après le texte vocal précédent. Une prise est limitée par le service vocal (120 secondes par défaut) et le message n’est jamais envoyé automatiquement. Le plugin réutilise les services de reconnaissance du plugin officiel « Saisie vocale » ; gardez ses services actifs. La reconnaissance cloud envoie l’audio à DeepSeek, la locale le traite sur cette machine."
+  }
+}

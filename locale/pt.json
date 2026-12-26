@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Ditado por voz contínuo",
+    "description": "Clique no microfone ao lado do campo de texto para começar a ditar e no botão «Finish» para encerrar e converter a gravação em texto na posição do cursor do rascunho atual. Mudar para outro programa não interrompe a gravação: você pode voltar para colar uma captura de tela ou continuar digitando; o próximo ditado é acrescentado depois do texto de voz anterior. Cada gravação tem um limite do serviço de voz (120 segundos por padrão) e a mensagem nunca é enviada automaticamente. O plugin reutiliza os serviços de reconhecimento do plugin oficial “Entrada de voz”; mantenha os serviços de fundo dele ativos. O reconhecimento na nuvem envia o áudio para a DeepSeek; o local o processa nesta máquina."
+  }
+}
