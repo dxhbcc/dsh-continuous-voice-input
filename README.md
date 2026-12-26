@@ -1,111 +1,113 @@
-# Continuous voice dictation
+# 连续语音听写
 
-A DSH Web/Desktop plugin that replaces the official voice-input microphone in the composer with a take that survives switching programs.
+[English](README.en.md) · 简体中文（默认）
 
-## Install
+一个 DSH 网页/桌面端插件：替换输入框旁官方的语音输入麦克风，让一次听写在切换程序时也不会中断。
 
-Search for `dsh-continuous-voice-input` in DSH's plugin marketplace/plugin manager, or use the DSH plugin command:
+## 安装
+
+在 DSH 的插件市场/插件管理器搜索安装 `dsh-continuous-voice-input`，或使用 DSH 插件命令：
 
 ```sh
 dsh plugin --profile <profile> add dsh-continuous-voice-input
 ```
 
-This plugin reuses the official **Voice input** (`@deepseek-ai/dsh-experimental-voice-input-bundle`) recognition services, speech Remote and settings entry, so keep that official bundle enabled. Tested on **Windows / DSH Desktop 0.3.0-rc.4**.
+本插件复用了官方**语音输入**（`@deepseek-ai/dsh-experimental-voice-input-bundle`）的识别服务、语音 Remote 和设置入口，因此请保持该官方 Bundle 启用。目前已在 **Windows / DSH Desktop 0.3.0-rc.4** 上实测。
 
-## Use
+## 使用方法
 
-After installing and enabling this plugin, the outline microphone beside the model selector is this plugin's button.
+安装并启用后，模型选择器旁边的线框麦克风就是本插件的按钮。
 
-1. **Click the microphone** beside the composer. The first time, Windows or DSH may ask for microphone permission.
-2. **Speak.** The toolbar shows a red live dot and the elapsed time. You can switch to any other program, minimize DSH, take a screenshot and come back — recording is not cancelled by window blur or page visibility changes.
-3. Paste screenshots or edit the draft while recording if you need to.
-4. **Click the red Finish button.** The recording is transcribed and inserted at the caret's current position in the draft. When a screenshot was pasted while recording, the text is inserted after it. Inserting places the caret right after the new text, so a later take continues after the previous one.
+1. **点一下麦克风**开始听写。首次使用时，Windows 或 DSH 可能询问麦克风权限。
+2. **说话。** 工具栏会显示红点和已录时间。此时可以切换到任何其他程序、最小化 DSH、截图再回来，录音不会因为窗口失焦或页面隐藏而取消。
+3. 录音过程中可以直接粘贴截图或修改草稿。
+4. **点红色「完成」按钮结束。** 录音会转成文字，插入当前草稿的光标处。如果录音途中粘贴了截图，文字会接在截图后面；插入后光标停在新增文字末尾，所以下一次听写会接在上一段语音文字后面。
 
-Dictation never sends the message. Click Finish and wait for the text before sending. If you submit while recording, the take is stopped without inserting text (the submitted message never contained those words); if you submit while a result is already being transcribed, the words are kept and an Insert button lets you decide whether to add them to the new draft — they are never spliced in automatically.
+听写不会自动发送消息。请先点「完成」等文字出现，再发送。如果在录音时发送消息，本次录音会停止且不会插入文字（已经提交的消息里本来也没有这些话）；如果点「完成」后正在转文字时发送了消息，识别结果会保留下来，不会偷偷放进新草稿，可点「插入」自行决定。
 
-### Dictating during a QQ voice call
+### 在 QQ 语音通话中同时听写
 
-You can start dictating while a QQ voice call is running, switch back to QQ and keep talking; DSH does not need to stay in the foreground. Windows microphones normally work in shared mode — if the built-in Sound Recorder can record during the call, another app can usually open the same microphone at the same time. This plugin uses that kind of shared capture and never pauses itself because the window lost focus, was minimized or because another app is using the microphone. If you have several microphones, choose the one the Sound Recorder uses under Microphone in Voice settings (remembered only in this browser). If Windows still reports the microphone as busy, check that the recording device's properties in Windows Sound settings do not enable exclusive control for applications, and that DSH has microphone permission.
+一边开着 QQ 语音通话，一边点麦克风开始听写，然后切回 QQ 继续说话即可，不需要 DSH 保持在前台。Windows 的麦克风默认以共享方式工作，系统自带录音机能同时录音通常说明其他程序也能同时打开同一个麦克风；本插件走的是同一类系统共享录音，不会因为失焦、最小化或别的程序正在用麦克风而主动暂停。如果你有多个麦克风，可以在**语音设置**的「麦克风」里选系统录音机正在用的那一个（选择只在本浏览器记住）。如果仍提示「麦克风被其他程序占用」，请在 Windows 声音设置的录音设备属性里确认没有勾选「允许应用程序独占控制该设备」，并确认该应用有麦克风权限。
 
-### Shortcuts: Ctrl+D and hold Alt
+### 快捷键：Ctrl+D 与长按 Alt
 
-While the DSH window has focus (ordinary inputs, textareas and selects are excluded so typing stays normal):
+在 DSH 窗口有焦点时（普通输入框、文本域和下拉框里不会触发）：
 
-Hovering over (or keyboard-focusing) the microphone floats a dark hint bubble: **Voice input　Ctrl+D or hold Alt**.
+鼠标悬停在麦克风上（或键盘聚焦到它）会浮出深色提示气泡：**语音输入　Ctrl+D 或长按 Alt**。
 
-- **Ctrl+D** toggles dictation. Press once to start (red dot, waveform and Finish appear); press again to finish and transcribe. Pressing it while the microphone is starting or while tidying cancels that activity; it is left alone while transcription is running.
-- **Hold Alt for about 0.3 seconds** to start dictation; release Alt to finish and transcribe. A short Alt tap does nothing, and key combinations such as Alt+Tab, Alt+F4 or Alt+letter do not trigger it. If switching programs makes DSH lose focus while holding Alt, that held take ends and is transcribed automatically.
-- Both use the same capture, insertion and background-recording path as the microphone button. They only work while the DSH window has focus; after switching to QQ or another app, use click to start and Finish — recording continues in the background.
+- **Ctrl+D**：开关听写。按一次开始（显示红点、声纹和「完成」），再按一次结束并转文字。正在启动麦克风或整理时按 Ctrl+D 会取消；正在转文字时不抢这个键。
+- **长按 Alt 约 0.3 秒**：开始听写；松开 Alt 结束并转文字。短按 Alt 不会开始，Alt+Tab、Alt+F4、Alt+其他键这类组合也不会触发；按住时切换程序导致 DSH 失焦，会自动结束并转写。
+- 两种方式和点击麦克风走同一套听写、插入和后台录音流程。它们都只在 DSH 窗口有焦点时有效；切到 QQ 等别的程序后，请用点击开始/完成——录音仍会在后台继续。
 
-Under **Voice settings → Hold-to-talk key** the long-press key can be changed from Alt to Right Ctrl, Space or Off (the Ctrl+D toggle is always available). Choosing Space takes over spaces typed in the composer; choose it deliberately.
+在**语音设置 → 长按说话键**可把长按的 Alt 改成右 Ctrl、空格或关闭（Ctrl+D 开关始终可用）。选空格会占用输入框里打空格，谨慎选择。
 
-### Tidy (optional)
+### 整理（可选）
 
-Speech recognition still inserts the **raw transcript** first. Once it is inserted, an extra sparkle-icon **Tidy** button appears to the left of the microphone. The idle row only shows **Tidy → microphone** (microphone rightmost); no switch is placed in the precious composer space.
+语音识别照常把**原话**插入草稿。插好之后，麦克风左边会多出一个带星光图标的 **「整理」** 按钮。空闲行只显示 **「整理」→ 麦克风**（麦克风在最右边），不会在寸土寸金的输入框里塞开关。
 
-The **Auto tidy switch lives on the Voice settings page** (**Voice settings → Auto tidy**). It is off by default and remembered only in this browser:
+**「自动优化」开关在语音设置页**（**语音设置 → 自动优化**），默认关闭，只在本浏览器记住：
 
-- When on, every inserted dictation automatically starts the same tidy request and shows the diff preview for your confirmation; it **never replaces text automatically**. Pressing Ctrl+D or Cancel while starting/tidying aborts it without an automatic retry, and closing an error never loops it.
-- When off, only the Tidy button is shown; nothing runs until you click it.
-- Turning it on in settings applies from the next dictation (or the one currently being recorded): that take will auto-tidy after its text is inserted. It does not reach back to an old untouched transcript already in the draft; use its Tidy button manually for that.
+- 开着时，每次听写插入原话后会自动发起同一次「整理」请求，并弹出 Diff 预览等你确认；**仍然不会自动替换**。启动/整理中按 `Ctrl+D` 或点取消会中止且不会自动重试；失败后关闭错误也不会循环重试。
+- 关闭时，只显示「整理」按钮，完全由你手动点。
+- 在设置里打开后，从下一次听写起生效；如果当时正录着一段，这一段完成插入后也会自动整理。它不会翻出草稿里已经存在的旧原话自动整理；旧原话仍可手动点「整理」。
 
-1. Click it and the plugin sends **that transcript + the text of the last 6 user/assistant messages + the current draft** to the **chat model currently selected in this conversation** (for example the OpenCode Go or APIZGO DeepSeek route). This is text only — no audio is sent and no new chat message is added.
-2. The model turns spoken wording into clean text ready to send to an AI assistant: it fixes typos, names and punctuation, removes meaningless fillers (um/ah, "那个", "就是", etc.), stutters and repetitions, and handles self-corrections such as "不是不是，我是说…" by dropping the retracted part and keeping the final version. Real negations (for example "这个不是我的问题"), numbers, conditions, names, requests and intent are preserved; when unsure it keeps the original wording.
-3. The suggestion appears above the composer as "建议改为：…" with a word-level diff: **red strikethrough is text removed from the raw transcript and green highlight is new or rewritten text** (the hover title explains this). Beside it are **Replace transcript** and **Keep transcript**. Nothing is changed until you click Replace; the replacement is a normal undoable editor edit. Keep leaves the raw transcript untouched.
-4. If you edited the draft after dictation, the original range is no longer reliable; the plugin hides Replace and keeps both your edits and the transcript.
+1. 点这个按钮，插件把**刚插入的这段原话 + 最近 6 条用户/助手的对话文字 + 当前草稿**发给**当前会话正在用的对话模型**（例如 OpenCode Go 或 APIZGO 的 DeepSeek）。只用文本，不发送录音，也不会往对话里新增消息。
+2. 模型会把口语整理成适合直接发给 AI 助手的干净文本：纠正错字/专名/断句，删除「嗯、恩、啊、呃、那个、就是」等无意义口头语、结巴和重复，并处理“不是不是，我是说……”这类改口——删掉被撤回的前半句，只保留最终想说的内容；同时保留有实意的否定（例如“这个不是我的问题”完整保留）、数字、条件、专名、请求和原意。不确定时保留原话。
+3. 输入框上方会显示「建议改为：…」，并用逐词 Diff 标出改动：**红色删除线是被删去的原文，绿色高亮是新写入或改写后的文字**，悬停提示会说明。旁边是 **「替换原话」** 和 **「保留原话」** 两个选择。点替换之前不会改动任何文字；替换后用编辑器的撤销（如 Ctrl+Z）还能恢复原话。点保留则原话一字不动。
+4. 如果听写完成后你已经手动改过草稿，原话位置不再可靠，插件会隐藏「替换原话」，只保留原文和你的修改。
 
-On the suggestion preview the buttons are followed by the shortcut hint **`Enter confirm · Esc keep`**: press `Enter` to accept the suggestion and `Esc` to dismiss it and keep the raw transcript, without using the mouse. When a replacement exists, `Enter` does the same as Replace transcript. When the model finds nothing to change, no suggestion page or choice appears: tidying ends quietly and leaves the raw text untouched (for both manual Tidy and Auto tidy). No Ctrl or Alt chord is needed, so this does not collide with hold-Alt-to-talk. IME composition keeps priority: an Enter that commits a pinyin candidate only selects that candidate, and the next Enter confirms the suggestion. If the draft was edited and the suggestion is stale, Enter closes the preview and keeps your edits instead of replacing, with the hint showing only `Esc keep original`. Ordinary inputs and selects are not intercepted.
+在建议预览页，按钮后面会显示快捷键提示 **`Enter 确认 · Esc 取消`**：按 `Enter` 确认建议，按 `Esc` 取消并保留原话。需要替换时 `Enter` 等同点「替换原话」。如果模型认为无需改动，插件不弹出建议页、也不需要你确认任何选项，直接悄悄结束整理并保持原话不变（手动「整理」和自动优化都一样）。这里直接用 Enter / Esc，不用按 Ctrl 或 Alt，也不会和长按 Alt 听写冲突。输入法正在选字时不会抢键：先用 Enter 完成选字，再按一次 Enter 才会确认建议。如果草稿已被手动改动、建议失效，按 `Enter` 会关闭预览并保留你的修改而不是替换；此时只提示 `Esc 保留原话`。普通输入框和下拉框里不会拦截这些键。
 
-The **microphone stays on the right of the preview page**: click it, or press Ctrl+D / hold Alt / use the configured hold key, to keep talking. The new transcript is appended after the previous raw text (while the caret is still at its end) and merged with it into one pending transcript: with Auto tidy on, inserting that transcript immediately tidies **the combined earlier + new raw text** again; with Auto tidy off, one click on Tidy does the same combined pass. Starting continued dictation discards the unconfirmed old preview without changing the raw draft.
+预览页右侧**仍然保留麦克风**：可以直接点麦克风，或按 `Ctrl+D` / 长按 Alt / 已选的长按快捷键继续说话。新的一段转写会追加在刚才的原话后面（光标仍停在原话末尾时），并与前面的原话合并成同一段待整理文本：如果语音设置里的「自动优化」开着，这段转写插入后会自动把**前后两段原话合在一起重新整理**；没开则点一次「整理」，同样会一起整理。开始继续听写时，尚未确认的旧预览会被放弃，草稿里的原话保持不动。
 
-Tidying is one **extra ordinary text call to the current chat model** and consumes that route's tokens (OpenCode Go / APIZGO, etc.), separate from DeepSeek ASR billing. Context is limited to the most recent few messages. If the model call fails, the plugin shows the error and a Retry tidying button and leaves the inserted transcript alone.
+这次整理是**额外一次当前对话模型的普通文本调用**，消耗该模型通道（OpenCode Go / APIZGO 等）的 token，和语音识别的 DeepSeek ASR 计费分开。上下文只取最近几条，单条有长度上限。模型失败会显示错误和「重试整理」，不影响已插入的听写。
 
-## Recognition backend and Voice settings
+## 识别后端与语音设置
 
-The plugin reuses the recognition services of the shipped **Voice input** bundle (`@deepseek-ai/dsh-experimental-voice-input-bundle`): its cloud DeepSeek recognizer and its optional local SenseVoice model. **Keep the official Voice input bundle enabled** — its Host rows (speech service, recognizers, speech Remote) provide the actual recognition.
+本插件复用随 DSH 提供的**语音输入**（`@deepseek-ai/dsh-experimental-voice-input-bundle`）的识别服务：DeepSeek 云端识别，以及可选的本地 SenseVoice 模型。**请保持官方语音输入 Bundle 启用**：它的 Host 服务行（语音服务、云端/本地识别器、语音 Remote）提供实际识别能力。
 
-The composer's voice seat accepts only one button, so this plugin's patch disables that bundle's original microphone row (`ui-voice-input`). That row also supplied the original Voice input details UI. This plugin therefore provides its own **Speech recognition** card on its own Plugins detail page (`@local/dsh-continuous-voice-input`):
+输入框的语音按钮只能有一个，因此本插件的补丁禁用了官方原来的麦克风插件行（`ui-voice-input`）。官方那一行同时带来了它的模型准备和设置界面，所以本插件在自己的「插件详情」页提供了一张**语音识别设置**卡片：
 
-- Choose the recognizer (Automatic, DeepSeek cloud, or local SenseVoice) and the language.
-- Choose the microphone (system default or a specific input device).
-- Choose the hold-to-talk key (Alt / Right Ctrl / Space / Off); the Ctrl+D toggle always stays available.
-- Turn Auto tidy on or off (off by default; when on, each finished dictation starts a tidy preview, still requiring Replace).
-- When the local model is not prepared it offers **Download and prepare local model**, shows download percentage and loading/waking state, and offers to cancel.
-- When the cloud recognizer needs a DeepSeek sign-in it offers **Sign in to DeepSeek** (while the account sign-in service is available).
-- It refreshes the readiness state periodically; once ready, come back and click the microphone.
+- 选择识别器（自动选择、DeepSeek 云端或本机 SenseVoice）和语言；
+- 选择麦克风（系统默认或某个具体输入设备）；
+- 选择「长按说话键」（Alt / 右 Ctrl / 空格 / 关闭）；Ctrl+D 开关始终可用；
+- 打开或关闭「自动优化」（默认关闭；开启后每次听写完成自动发起整理预览，仍需确认替换）；
+- 本地模型未准备好时显示「下载并准备本地模型」，并显示下载百分比、加载/唤醒状态，可取消；
+- 识别器需要 DeepSeek 登录时提供「登录 DeepSeek」；
+- 定时刷新服务就绪状态，准备完成后即可回来点麦克风。
 
-When recognition is not ready (for example, not signed in, no API key and no local model), the plugin explains why beside the composer instead of recording. Clicking **Voice settings** opens this plugin's details page with that card. Recognition preferences are saved by the official speech service. Cloud recognition sends the recording to DeepSeek and is billed by audio duration to that account or API key; local recognition keeps the audio on this computer.
+当识别服务尚未就绪（例如没登录、没有 API Key、且本地模型没下载）时，本插件不会开始录音，而是在输入框旁说明原因；点**语音设置**会直接打开本插件的详情页，也就是上面这张卡片。识别偏好由官方语音服务保存。云端识别会把录音发送到 DeepSeek，并按音频时长计入该账号或 API Key；本地识别只在本机处理。
 
-## Limits in this first version
+## 这一版的边界
 
-- One click starts one take and Finish ends it; captions do not stream while speaking.
-- A take is capped by the speech service limits reported to the browser (120 seconds by default). The plugin stops automatically at the limit and keeps the audio inside the size and duration limits the Host accepts. The automatic stop has no extra notice.
-- The microphone defaults to the system default; a specific input device can be picked in Voice settings and is remembered in this browser.
-- The raw transcript is inserted verbatim, with no added punctuation or spacing. For English, type a space between takes if the recognizer did not add one. Click Tidy and confirm Replace when you want fillers and slips cleaned up.
-- A silent, too-short or empty-text transcription quietly returns to the normal idle composer: no "heard nothing" notice and no Retry/Close buttons for that case. Other errors that still need explaining show their reason and can be retried with `Enter` (when retry is offered) or closed with `Esc`.
-- Recording belongs to the Session whose composer is showing. Switching DSH sessions, reloading or disabling the plugin discards the current take. If the draft is temporarily not editable when a result arrives, the result is kept and an **Insert** button lets you retry.
-- Mouse activation keeps the composer editor focused. Keyboard activation works too: after starting with Enter/Space, focus moves to the current primary control (Finish, retry, or Insert) and returns to the microphone afterwards.
-- Shortcuts only work while the DSH window has focus: Ctrl+D toggles, holding Alt (about 0.3 seconds) talks; choosing Space takes over spaces in the composer, and after switching to another app use click to start and Finish.
-- UI strings are available in Chinese and English; other locales fall back to English.
+- 点一次录一段，点「完成」结束；说话时不会流式显示字幕。
+- 单段上限取语音服务告诉浏览器的限制（默认 120 秒）。到达上限会自动结束，并按 Host 接受的大小和时长上限保留音频。自动结束不会额外提示。
+- 默认使用系统默认麦克风；可在**语音设置**里选择具体输入设备，选择只在本浏览器记住。
+- 原始识别结果原样插入，不额外加标点或空格；英文两段之间若识别器没有空格，需要手动补一个。需要去口头语/改错时再手动点「整理」并确认替换。
+- 静音、太短或识别结果为空文字时，直接悄悄回到原来的空闲输入框，不弹「没有听到」提示，也没有「重新听写／关闭」按钮。其他需要说明的麦克风/识别错误才显示原因，并可按 `Enter` 重新听写（有重试时）或 `Esc` 关闭。
+- 录音属于当前显示输入框的会话。切换 DSH 会话、刷新页面或禁用插件会放弃当前录音。识别结果返回时若草稿暂时不可编辑，结果会保留并出现「插入」按钮供重试。
+- 鼠标点击不会抢走输入框焦点；键盘也能操作：按 Enter/空格开始后，焦点会跟到「完成」、重试或「插入」等当前主要按钮，结束后回到麦克风。
+- 快捷键只对焦在 DSH 窗口时有效；Ctrl+D 开关，长按 Alt（约 0.3 秒）说话，空格选项会占用输入空格，切到别的程序后请用点击开始/完成。
+- 界面文案支持中文和英文；其他语言会回退到英文。
 
-## Privacy and storage
+## 隐私与存储
 
-Audio stays in the browser tab until the take stops, then is sent once to the Host's configured recognition provider for that take. No audio is written to disk by this plugin and no new settings or transcript history are stored.
+录音在结束前只留在浏览器页面里，结束后一次性发给 Host 当前配置的识别器。本插件不把音频写入磁盘，也不新增设置或转写历史。
 
-## Development
+## 开发
 
-`src/voice-ui.js` is the plugin UI and capture logic. `src/speech-remote.generated.js` is the speech Remote contribution extracted from the installed DSH `@deepseek-ai/dsh-experimental-client-ui-voice-input` v0.3.0-rc.4 bundle (MIT; see `LICENSE` and `NOTICE.md`). Run `node scripts/build.mjs` to assemble `client.js`, the module loaded by DSH's browser `__ModuleLoader__`.
+`src/voice-ui.js` 是插件界面和录音逻辑；`src/speech-remote.generated.js` 是从已安装 DSH 的 `@deepseek-ai/dsh-experimental-client-ui-voice-input` v0.3.0-rc.4 提取的语音 Remote 贡献（MIT，见 `LICENSE` 与 `NOTICE.md`）。运行 `node scripts/build.mjs` 生成由浏览器 `__ModuleLoader__` 加载的 `client.js`。
 
-Development and tests:
+开发与测试：
 
 ```sh
 npm ci
-npm test       # checks client.js is generated from src/, then runs Host and React/jsdom tests
-npm run build  # rebuild client.js after editing src/
+npm test       # 先检查 client.js 是否由源码生成，再跑 Host 与 React/jsdom 界面测试
+npm run build  # 修改 src/ 后重新生成 client.js
 ```
 
-## Credits
+## 致谢
 
-- Requirements, experience design and ongoing feedback: kan
-- Implementation, debugging and release preparation: DeepSeek
-- Generated speech Remote contribution and speech recognition infrastructure: DeepSeek Harness (see [NOTICE.md](NOTICE.md))
+- 需求、体验设计、长期使用反馈：kan
+- 实现、排查与发布整理协助：DeepSeek
+- 生成语音 Remote 贡献和语音识别基础设施：DeepSeek Harness（见 [NOTICE.md](NOTICE.md)）

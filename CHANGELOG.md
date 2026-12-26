@@ -29,3 +29,5 @@ First public release.
   It only previews a suggestion; it never replaces text automatically.
 - Microphone picker and speech-recognition settings card on the plugin page.
   Voice settings cover recognizer, language, microphone and hold-to-talk key.
+- Chinese README is the default entry point; English is available as
+  `README.en.md`.

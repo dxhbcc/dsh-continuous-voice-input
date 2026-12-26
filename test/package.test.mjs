@@ -17,8 +17,19 @@ test('manifest is a publishable public package with the supported DSH range', ()
   assert.ok(pkg.files.includes('client.js'))
   assert.ok(pkg.files.includes('LICENSE'))
   assert.ok(pkg.files.includes('LICENSES'))
+  assert.ok(pkg.files.includes('README.md'))
+  assert.ok(pkg.files.includes('README.en.md'))
+  assert.equal(pkg.files.includes('README.zh.md'), false)
   assert.equal(pkg.scripts.build, 'node scripts/build.mjs')
   assert.match(pkg.scripts.test, /build\.mjs --check/)
+})
+
+test('Chinese README is the default and English is an explicit alternative', () => {
+  const zh = fs.readFileSync(path.join(root, 'README.md'), 'utf8')
+  const en = fs.readFileSync(path.join(root, 'README.en.md'), 'utf8')
+  assert.match(zh, /^# 连续语音听写\n\n\[English\]\(README\.en\.md\)/)
+  assert.match(en, /^# Continuous voice dictation\n\n\[简体中文\]\(README\.md\)/)
+  assert.equal(fs.existsSync(path.join(root, 'README.zh.md')), false)
 })
 
 test('all declared package entry files exist and client module id matches the package', () => {
