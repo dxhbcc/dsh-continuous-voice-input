@@ -36,3 +36,6 @@ First public release.
   the optional official Voice input bundle no longer has to be enabled
   manually. When it is already enabled, its original rows are disabled and
   replaced by one copy under this plugin's ids.
+- README landing pages are now visual and compact, with a dsh-plugin.org
+  badge/listing statement, install command and four PNG screenshots declared
+  in `screenshots.json`: recording, tidy diff, shortcut tooltip and settings.

@@ -18,6 +18,8 @@ test('manifest is a publishable public package with the supported DSH range', ()
   assert.ok(pkg.files.includes('LICENSES'))
   assert.ok(pkg.files.includes('README.md'))
   assert.ok(pkg.files.includes('README.en.md'))
+  assert.ok(pkg.files.includes('screenshots.json'))
+  assert.ok(pkg.files.includes('assets'))
   assert.equal(pkg.files.includes('README.zh.md'), false)
   assert.equal(pkg.scripts.build, 'node scripts/build.mjs')
   assert.match(pkg.scripts.test, /build\.mjs --check/)
@@ -26,9 +28,30 @@ test('manifest is a publishable public package with the supported DSH range', ()
 test('Chinese README is the default and English is an explicit alternative', () => {
   const zh = fs.readFileSync(path.join(root, 'README.md'), 'utf8')
   const en = fs.readFileSync(path.join(root, 'README.en.md'), 'utf8')
-  assert.match(zh, /^# 连续语音听写\n\n\[English\]\(README\.en\.md\)/)
-  assert.match(en, /^# Continuous voice dictation\n\n\[简体中文\]\(README\.md\)/)
+  const badge = '[![Listed on dsh-plugin.org](https://dsh-plugin.org/badges/listed.svg)](https://dsh-plugin.org/plugins/dxhbcc/dsh-continuous-voice-input)'
+  assert.match(zh, /^# 连续语音听写\n\n/)
+  assert.match(en, /^# Continuous voice dictation\n\n/)
+  assert.ok(zh.includes(badge))
+  assert.ok(en.includes(badge))
+  assert.ok(zh.includes('[English](README.en.md)'))
+  assert.ok(en.includes('[简体中文](README.md)'))
+  for (const text of [zh, en]) {
+    assert.ok(text.includes('This project authorizes [DSH Plugin](https://dsh-plugin.org/) to list this repository and display its plugin information.'))
+    assert.ok(text.includes('dsh plugin --profile desktop add github:dxhbcc/dsh-continuous-voice-input'))
+    for (const image of ['assets/recording.png', 'assets/tidy.png', 'assets/idle.png', 'assets/settings.png']) assert.ok(text.includes(image), image)
+  }
   assert.equal(fs.existsSync(path.join(root, 'README.zh.md')), false)
+})
+
+test('screenshots.json lists existing GitHub-renderable raster assets', () => {
+  const shots = JSON.parse(fs.readFileSync(path.join(root, 'screenshots.json'), 'utf8'))
+  assert.ok(Array.isArray(shots) && shots.length >= 1 && shots.length <= 8)
+  for (const image of shots) {
+    assert.match(image, /^assets\/[a-z0-9-]+\.png$/)
+    const data = fs.readFileSync(path.join(root, image))
+    assert.deepEqual([...data.subarray(0, 8)], [137, 80, 78, 71, 13, 10, 26, 10], `${image} has a PNG signature`)
+    assert.ok(data.length > 10000 && data.length < 1024 * 1024, `${image} is a practical size`)
+  }
 })
 
 test('all declared package entry files exist and client module id matches the package', () => {

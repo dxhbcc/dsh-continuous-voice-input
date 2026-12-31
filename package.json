@@ -53,6 +53,8 @@
     "locale/*.json",
     "README.md",
     "README.en.md",
+    "screenshots.json",
+    "assets",
     "CHANGELOG.md",
     "LICENSE",
     "LICENSES",
