@@ -1,12 +1,1 @@
-<svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="cvi-ink" x1="9.5" y1="5.5" x2="27" y2="31" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#55C8C3"/>
-      <stop offset="1" stop-color="#3F77D8"/>
-    </linearGradient>
-  </defs>
-  <rect x="13" y="4.5" width="10" height="16.5" rx="5" fill="url(#cvi-ink)"/>
-  <path d="M8.25 16.25a9.75 9.75 0 0 0 19.5 0" stroke="url(#cvi-ink)" stroke-width="2.4" stroke-linecap="round"/>
-  <path d="M18 26v4.75M13.25 30.75h9.5" stroke="url(#cvi-ink)" stroke-width="2.4" stroke-linecap="round"/>
-  <circle cx="28.25" cy="8" r="2.6" fill="#EE5A6B"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" fill="none" viewBox="0 0 36 36"><defs><linearGradient id="cvi-ink" x1="9.5" x2="27" y1="5.5" y2="31" gradientUnits="userSpaceOnUse"><stop stop-color="#55C8C3"/><stop offset="1" stop-color="#3F77D8"/></linearGradient></defs><rect width="10" height="16.5" x="13" y="4.5" fill="url(#cvi-ink)" rx="5"/><path stroke="url(#cvi-ink)" stroke-linecap="round" stroke-width="2.4" d="M8.25 16.25a9.75 9.75 0 0 0 19.5 0"/><path stroke="url(#cvi-ink)" stroke-linecap="round" stroke-width="2.4" d="M18 26v4.75M13.25 30.75h9.5"/><circle cx="28.25" cy="8" r="2.6" fill="#EE5A6B"/></svg>
