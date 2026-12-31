@@ -151,7 +151,7 @@ const ZH = {
   sPushRightCtrl: '右 Ctrl',
   sPushSpace: '空格',
   sPushOff: '关闭',
-  sPushNote: 'Ctrl+D 开关在 DSH 窗口有焦点时始终可用：按一次开始，再按一次完成并转写。长按 Alt 约 0.3 秒开始，松开结束；短按或和别的键组合不会触发。也可把长按键改成右 Ctrl、空格（会占用输入框里打空格）或关闭。切到 QQ 等程序后请用点击开始/完成，录音仍会在后台继续。',
+  sPushNote: 'Ctrl+D 开关在 DSH 窗口有焦点时始终可用：按一次开始，再按一次完成并转写。长按 Alt 约 0.3 秒开始，松开结束；短按或和别的键组合不会触发。也可把长按键改成右 Ctrl、空格（会占用输入框里打空格）或关闭。切到其他程序后请用点击开始/完成，录音仍会在后台继续。',
   empty: '没有识别到语音，再说一次试试。',
   catalogFailed: '无法连接语音识别服务，请稍后再试。',
   notReady: '语音识别还没准备好。请打开「语音设置」，登录 DeepSeek 或下载本地模型后再试。',
@@ -205,7 +205,7 @@ const ZH = {
   sDefaultMicrophone: '系统默认',
   sMicN: '麦克风 {number}',
   sMicUnavailable: '已选麦克风（当前不可用）',
-  sMicrophoneNote: '麦克风只在本浏览器记住。和 QQ 语音通话同时用时，选系统录音机能录的那个麦克风即可。',
+  sMicrophoneNote: '麦克风只在本浏览器记住。和其他程序同时用麦克风时，选系统录音机能用的那个输入设备即可。',
 };
 
 const EN = {
@@ -261,7 +261,7 @@ const EN = {
   sPushRightCtrl: 'Right Ctrl',
   sPushSpace: 'Space',
   sPushOff: 'Off',
-  sPushNote: 'Ctrl+D always toggles dictation while the DSH window is focused: press once to start, again to finish and transcribe. Hold Alt for about 0.3 seconds to start and release to finish; a short tap or a key combination does not trigger it. You can change the hold key to Right Ctrl, Space (takes over spaces in the composer) or Off. After switching to QQ or another app, start and finish by clicking; recording keeps running in the background.',
+  sPushNote: 'Ctrl+D always toggles dictation while the DSH window is focused: press once to start, again to finish and transcribe. Hold Alt for about 0.3 seconds to start and release to finish; a short tap or a key combination does not trigger it. You can change the hold key to Right Ctrl, Space (takes over spaces in the composer) or Off. After switching to another app, start and finish by clicking; recording keeps running in the background.',
   empty: 'No speech was recognized. Please try again.',
   catalogFailed: 'Cannot reach speech recognition. Please try again shortly.',
   notReady: 'Speech recognition is not ready. Open Voice settings, sign in to DeepSeek or download the local model, then try again.',
@@ -315,7 +315,7 @@ const EN = {
   sDefaultMicrophone: 'System default',
   sMicN: 'Microphone {number}',
   sMicUnavailable: 'Selected microphone (currently unavailable)',
-  sMicrophoneNote: 'The microphone is remembered only in this browser. For dictating during a QQ voice call, pick the microphone that the system Sound Recorder uses.',
+  sMicrophoneNote: 'The microphone is remembered only in this browser. For dictating while another app is using the microphone, pick the input device that the system Sound Recorder can use.',
 };
 
 const CSS = `
@@ -475,7 +475,7 @@ class VoiceRecording {
       stream = await navigator.mediaDevices.getUserMedia({ audio, video: false });
     } catch (error) {
       const name = error && typeof error === 'object' ? error.name : '';
-      // A communication app (for example a QQ voice call) may already own the
+      // Another app (for example a voice or video call) may already own the
       // microphone. Windows normally shares capture devices, but if a
       // processing constraint or a transient hand-off fails, retry with a bare
       // request before reporting the device as unavailable. An explicitly

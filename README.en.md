@@ -4,14 +4,14 @@
 
 [简体中文](README.md) · English
 
-**Keep talking in the DSH composer: switching to QQ does not stop the take, and spoken language becomes clean text ready for an AI assistant.**
+**Keep talking in the DSH composer: switching to another app does not stop the take, and spoken language becomes clean text ready for an AI assistant.**
 
 ![Recording in progress: switching apps, minimizing or sharing the microphone does not interrupt it](assets/recording.png)
 
 ## Why it is useful
 
-- **Interrupted halfway?** Switch to QQ, look something up or minimize the window: recording continues. Come back and press Finish to transcribe.
-- **On a QQ voice call?** Dictation works alongside a shared microphone; pick the right input device and switch back to QQ.
+- **Interrupted halfway?** Switch to another app, look something up or minimize the window: recording continues. Come back and press Finish to transcribe.
+- **Another app using the microphone?** If the system allows shared input (for example, recording during a voice call), dictation keeps running; pick the right input device rather than closing the other app.
 - **Filled with ums, stutters and corrections?** The current chat model tidies the transcript in context, shows every change and replaces nothing until you confirm.
 - **Worried about clipped or lost text?** Paste screenshots or edit the draft while recording. Submitting during a take stops it without inserting stale words; submitting during transcription keeps the result for an explicit Insert instead of splicing it into the new draft.
 - **Nothing recognized?** Empty takes quietly return to idle. Real errors explain themselves, with Enter to retry and Esc to close.

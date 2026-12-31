@@ -12,7 +12,7 @@ First public release.
 
 - Background-safe continuous dictation in the DSH composer with live waveform
   and elapsed time. Recording survives blur, minimize, paste and shared
-  microphone use such as a QQ voice call.
+  microphone use while other apps are using the input device.
 - Click controls and a persistent microphone on tidy previews, with
   `Ctrl+D` toggle and hold-to-talk (`Alt` by default, Right Ctrl / Space / Off
   selectable in Voice settings).
