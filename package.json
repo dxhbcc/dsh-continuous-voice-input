@@ -13,11 +13,11 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/kanxingyv/dsh-continuous-voice-input.git"
+    "url": "git+https://github.com/dxhbcc/dsh-continuous-voice-input.git"
   },
-  "homepage": "https://github.com/kanxingyv/dsh-continuous-voice-input#readme",
+  "homepage": "https://github.com/dxhbcc/dsh-continuous-voice-input#readme",
   "bugs": {
-    "url": "https://github.com/kanxingyv/dsh-continuous-voice-input/issues"
+    "url": "https://github.com/dxhbcc/dsh-continuous-voice-input/issues"
   },
   "keywords": [
     "dsh",
